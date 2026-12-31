@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>みんなで作るメンバー紹介</h1>
+<p class="count">{{ done }}人のカードができました</p>
+<div class="cards">
+  {% for m in members %}
+  <section class="card {{ 'error' if m.error else 'done' if m.done }}">
+    <p class="state">{{ m.user }}　{{ "書き方を確認" if m.error else "できた" if m.done else "これから" }}</p>
+    {% if m.error %}
+    <p>{{ m.error }}</p>
+    {% else %}
+    <h2>{{ m.name or "（まだありません）" }}</h2>
+    <p>{{ m.tagline }}</p>
+    {% endif %}
+    <a href="/members/{{ m.user }}">{{ m.user }} のページを見る</a>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

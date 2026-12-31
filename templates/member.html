@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ member.user }}｜メンバー紹介{% endblock %}
+{% block content %}
+{% if member.error %}
+<h1>{{ member.user }}</h1>
+<p>{{ member.error }}</p>
+{% else %}
+<h1>{{ member.name or "（まだありません）" }}</h1>
+<p>{{ member.user }}</p>
+<p class="count">{{ member.tagline }}</p>
+<p>{{ member.bio or "自己紹介は、まだありません。" }}</p>
+<ul class="tags">
+  {% for skill in member.skills %}
+  <li>{{ skill }}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+<a class="back" href="/">みんなのカードに戻る</a>
+{% endblock %}
